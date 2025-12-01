@@ -1,11 +1,20 @@
+from os import getenv
 from dotenv import load_dotenv
-import os
+from langchain_openai import AzureChatOpenAI
+from langchain_core.messages import SystemMessage, HumanMessage
 
 load_dotenv()
 
-def main():
-    print("Hello from langchain-course!")
-    print(os.environ.get("OPEN_AI_KEY"))
+llm = AzureChatOpenAI(
+    azure_endpoint=getenv("AZURE_OPENAI_ENDPOINT"),
+    api_key=getenv("AZURE_OPENAI_API_KEY"),
+    azure_deployment=getenv("AZURE_OPENAI_DEPLOYMENT"),
+    api_version=getenv("AZURE_OPENAI_API_VERSION"),
+)
 
-if __name__ == "__main__":
-    main()
+messages = [
+    SystemMessage(content="You are a helpful assistant."),
+    HumanMessage(content="I am going to Paris, what should I see?"),
+]
+
+print(llm.invoke(messages).content)
